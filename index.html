@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="自分の人生を設計し、行動し、成長させるライフマネジメントツール">
+<title>LIFE OS — Personal Life Management</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d2e;--panel2:#18263a;--line:#26364d;--text:#edf3fb;--muted:#91a2b9;--accent:#9dc5ff;--green:#8ed8b1;--gold:#e9c98c;--danger:#f19a9a;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#101b2c 0,#0b1220 300px);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}
+.app{max-width:980px;margin:auto;padding:24px 18px 100px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+.brand{font-size:13px;letter-spacing:.22em;color:var(--accent);font-weight:750}.brand small{display:block;color:var(--muted);letter-spacing:.08em;font-size:10px;margin-top:5px}
+.date{font-size:12px;color:var(--muted);text-align:right}
+h1{font-size:clamp(28px,6vw,40px);letter-spacing:-.04em;margin:0 0 7px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 24px}
+.hero{background:linear-gradient(135deg,#1b2c43,#142033);border:1px solid #30445e;border-radius:24px;padding:22px;margin-bottom:18px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+.eyebrow{font-size:10px;letter-spacing:.16em;color:var(--muted);font-weight:700}.score{font-size:46px;line-height:1.1;font-weight:750;letter-spacing:-.05em;margin:8px 0}.score span{font-size:15px;color:var(--muted);letter-spacing:0}
+.progress{height:7px;background:#33465e;border-radius:20px;overflow:hidden;margin-top:12px}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7fb6ee,#8ed8b1);border-radius:20px;transition:width .25s}
+.ring{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green) 0deg,#33465e 0deg);position:relative}.ring:after{content:"";position:absolute;inset:7px;background:#18283e;border-radius:50%}.ring b{z-index:1;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}.stat,.card{background:rgba(18,29,46,.94);border:1px solid var(--line);border-radius:var(--radius)}.stat{padding:14px}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:22px;margin-top:5px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:26px 0 12px}.section-head h2{font-size:16px;margin:0}.section-head span{font-size:11px;color:var(--muted)}
+.tabs{display:flex;gap:8px;overflow:auto;padding-bottom:5px;margin-bottom:12px}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px 13px;border-radius:30px;white-space:nowrap;font-size:12px}.tab.active{background:#243b57;color:#eaf3ff;border-color:#54759c}
+.habit-list{display:grid;gap:9px}.habit{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);padding:14px;border-radius:15px;transition:.2s}.habit.done{border-color:#426c60;background:#132a2a}.check{width:24px;height:24px;border:1.5px solid #60758f;border-radius:8px;display:grid;place-items:center;flex-shrink:0;color:#0b1820;background:transparent}.done .check{background:var(--green);border-color:var(--green)}.habit-main{flex:1;min-width:0}.habit-name{font-size:14px;font-weight:650}.habit-meta{font-size:10px;color:var(--muted);margin-top:4px}.done .habit-name{color:#a9cbbb}.habit-actions{display:flex;gap:5px}.icon-btn{border:0;background:transparent;color:#8294aa;padding:6px;font-size:16px}
+.empty{padding:28px;text-align:center;color:var(--muted);font-size:13px;background:var(--panel);border:1px dashed var(--line);border-radius:15px}
+.add-btn,.primary{background:#d7e8ff;color:#132238;border:0;border-radius:12px;padding:11px 15px;font-weight:700;font-size:12px}.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:10px 13px;font-size:12px}
+.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.day{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 4px;text-align:center}.day small{display:block;color:var(--muted);font-size:10px}.day strong{display:block;font-size:14px;margin:7px 0}.mini-bar{height:4px;background:#2d4058;border-radius:9px;overflow:hidden}.mini-bar i{display:block;height:100%;background:var(--green)}
+.note{color:var(--muted);font-size:11px;line-height:1.7;margin-top:12px}
+.modal{position:fixed;inset:0;background:#050a12c9;display:none;align-items:flex-end;justify-content:center;padding:14px;z-index:10}.modal.open{display:flex}.dialog{width:min(100%,480px);background:#142136;border:1px solid var(--line);border-radius:22px;padding:20px;max-height:90vh;overflow:auto}.dialog h3{margin:0 0 18px}.field{display:grid;gap:7px;margin:13px 0}.field label{font-size:11px;color:var(--muted)}.field input,.field select{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#0d1727;color:var(--text)}.dialog-actions{display:flex;gap:9px;margin-top:20px}.dialog-actions button{flex:1}
+.bottom{position:fixed;bottom:0;left:0;right:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#0b1220ed;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5}.bottom-inner{width:min(100%,650px);display:flex;justify-content:space-around}.nav{color:var(--muted);font-size:10px;text-align:center;background:none;border:0}.nav b{display:block;font-size:18px;margin-bottom:3px;font-weight:500}.nav.active{color:var(--accent)}
+.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#e1edfa;color:#152238;padding:10px 15px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:20}.toast.show{opacity:1}
+@media(min-width:700px){.modal{align-items:center}.habit-list{grid-template-columns:1fr 1fr}.app{padding-top:34px}}
+@media(max-width:420px){.app{padding-left:14px;padding-right:14px}.hero{padding:18px}.ring{width:72px;height:72px}.score{font-size:40px}.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand">LIFE OS<small>PERSONAL LIFE MANAGEMENT</small></div><div class="date" id="todayDate"></div></header>
+<h1 id="greeting">Good morning.</h1><p class="sub">小さな行動の積み重ねが、理想の毎日をつくる。</p>
+<section class="hero">
+  <div><div class="eyebrow">TODAY'S WELLBEING</div><div class="score"><span id="doneCount">0</span><span> / </span><span id="totalCount">0</span></div><div style="font-size:12px;color:var(--muted)">今日の行動を完了しよう</div><div class="progress"><i id="mainProgress"></i></div></div>
+  <div class="ring" id="ring"><b id="percent">0%</b></div>
+</section>
+<section class="stats">
+  <div class="stat"><small>今日の達成率</small><strong id="statRate">0%</strong></div>
+  <div class="stat"><small>完了した行動</small><strong id="statDone">0</strong></div>
+  <div class="stat"><small>登録中の行動</small><strong id="statTotal">0</strong></div>
+</section>
+<div class="section-head"><h2>Today's Actions</h2><button class="add-btn" id="openAdd">＋ 行動を追加</button></div>
+<div class="tabs" id="tabs"></div>
+<div class="habit-list" id="habitList"></div>
+<div class="section-head"><h2>Weekly Overview</h2><span>過去7日間</span></div>
+<div class="card" style="padding:14px"><div class="week-grid" id="weekGrid"></div><p class="note">日々の達成状況を振り返り、無理のないペースで続けよう。記録はこのブラウザ内に保存されます。</p></div>
+<div class="section-head"><h2>Quick Reflection</h2><span>今日のひとこと</span></div>
+<div class="card" style="padding:15px">
+  <div class="field" style="margin:0"><label for="reflection">今日よかったこと・気づいたこと</label><input id="reflection" maxlength="180" placeholder="小さなことでも書き留めよう"></div>
+  <div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="secondary" id="saveReflection">振り返りを保存</button></div>
+</div>
+<p class="note">LIFE OS · Version 1.0 · あなたのペースで、あなたらしい毎日を。</p>
+</div>
+<nav class="bottom"><div class="bottom-inner"><button class="nav active" type="button"><b>⌂</b>HOME</button><button class="nav" type="button" onclick="document.getElementById('habitList').scrollIntoView({behavior:'smooth'})"><b>✓</b>ACTIONS</button><button class="nav" type="button" onclick="document.getElementById('weekGrid').scrollIntoView({behavior:'smooth'})"><b>▥</b>HISTORY</button><button class="nav" type="button" onclick="document.getElementById('reflection').scrollIntoView({behavior:'smooth'})"><b>♡</b>REFLECT</button></div></nav>
+<div class="modal" id="modal"><div class="dialog"><h3 id="modalTitle">新しい行動</h3><div class="field"><label for="habitName">行動名</label><input id="habitName" maxlength="40" placeholder="例：朝のストレッチ"></div><div class="field"><label for="habitCategory">カテゴリー</label><select id="habitCategory"></select></div><div class="field"><label for="habitTarget">目標・メモ（任意）</label><input id="habitTarget" maxlength="60" placeholder="例：10分、週3回"></div><div class="dialog-actions"><button class="secondary" id="cancelModal">キャンセル</button><button class="primary" id="saveHabit">保存する</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const CATEGORIES=[
+ {id:"health",name:"身体的健康",emoji:"✦"},{id:"mental",name:"精神的健康",emoji:"♡"},{id:"career",name:"仕事・生産性",emoji:"▣"},{id:"lifestyle",name:"生活習慣",emoji:"☼"},{id:"growth",name:"自己成長",emoji:"↗"},{id:"private",name:"趣味・プライベート",emoji:"◇"},{id:"finance",name:"経済・資産形成",emoji:"＄"}
+];
+const DEFAULT_HABITS=[
+ ["水分補給","health","こまめに水を飲む"],["ストレッチ","health","5〜10分"],["運動・トレーニング","health","週3回を目安"],["8時に起床","lifestyle","生活リズムを整える"],["24時までに就寝","lifestyle","睡眠時間を確保"],["今日の重要タスクを3つ決める","career","優先順位を明確に"],["読書・学習","growth","20分"],["気分・ストレスを記録","mental","今の状態を確認"],["支出を記録","finance","使ったお金を記録"],["1日の振り返り","mental","よかったことを1つ"]
+];
+const todayKey=()=>new Date().toLocaleDateString("en-CA");
+const load=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch{return fallback}};
+let habits=load("lifeos_habits",null);
+if(!habits){habits=DEFAULT_HABITS.map((x,i)=>({id:"h"+i,name:x[0],category:x[1],target:x[2]}));save("lifeos_habits",habits)}
+let records=load("lifeos_records",{});
+let activeCategory="all",editingId=null;
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function record(){if(!records[todayKey()])records[todayKey()]={done:[],reflection:""};return records[todayKey()]}
+function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1900)}
+function render(){
+ const now=new Date();document.getElementById("todayDate").textContent=now.toLocaleDateString("ja-JP",{year:"numeric",month:"long",day:"numeric",weekday:"short"});
+ const hour=now.getHours();document.getElementById("greeting").textContent=hour<11?"Good morning.":hour<17?"Good afternoon.":"Good evening.";
+ const r=record(),done=r.done.filter(id=>habits.some(h=>h.id===id)).length,total=habits.length,rate=total?Math.round(done/total*100):0;
+ document.getElementById("doneCount").textContent=done;document.getElementById("totalCount").textContent=total;document.getElementById("percent").textContent=rate+"%";document.getElementById("statRate").textContent=rate+"%";document.getElementById("statDone").textContent=done;document.getElementById("statTotal").textContent=total;document.getElementById("mainProgress").style.width=rate+"%";document.getElementById("ring").style.background=`conic-gradient(var(--green) ${rate*3.6}deg,#33465e 0deg)`;
+ const tabs=document.getElementById("tabs");tabs.innerHTML="";[{id:"all",name:"すべて"},...CATEGORIES].forEach(c=>{const b=document.createElement("button");b.className="tab"+(activeCategory===c.id?" active":"");b.textContent=c.name;b.onclick=()=>{activeCategory=c.id;render()};tabs.appendChild(b)});
+ const list=document.getElementById("habitList");list.innerHTML="";const visible=habits.filter(h=>activeCategory==="all"||h.category===activeCategory);
+ if(!visible.length){list.innerHTML='<div class="empty">このカテゴリーに行動はありません。<br>「＋ 行動を追加」から登録できます。</div>'}
+ visible.forEach(h=>{const isDone=r.done.includes(h.id),cat=CATEGORIES.find(c=>c.id===h.category);const el=document.createElement("div");el.className="habit"+(isDone?" done":"");el.innerHTML=`<button class="check" aria-label="完了切り替え">${isDone?"✓":""}</button><div class="habit-main"><div class="habit-name"></div><div class="habit-meta"></div></div><div class="habit-actions"><button class="icon-btn edit" aria-label="編集">✎</button><button class="icon-btn delete" aria-label="削除">×</button></div>`;el.querySelector(".habit-name").textContent=h.name;el.querySelector(".habit-meta").textContent=(cat?.name||"")+" · "+(h.target||"");el.querySelector(".check").onclick=()=>toggle(h.id);el.querySelector(".edit").onclick=()=>openModal(h);el.querySelector(".delete").onclick=()=>removeHabit(h.id);list.appendChild(el)});
+ renderWeek();document.getElementById("reflection").value=r.reflection||"";
+}
+function toggle(id){const r=record();r.done=r.done.includes(id)?r.done.filter(x=>x!==id):[...r.done,id];save("lifeos_records",records);render()}
+function renderWeek(){const grid=document.getElementById("weekGrid");grid.innerHTML="";for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const key=d.toLocaleDateString("en-CA"),rec=records[key]||{done:[]},n=habits.length,rate=n?Math.round(rec.done.filter(id=>habits.some(h=>h.id===id)).length/n*100):0;const el=document.createElement("div");el.className="day";el.innerHTML=`<small>${["日","月","火","水","木","金","土"][d.getDay()]}</small><strong>${d.getDate()}</strong><div class="mini-bar"><i style="width:${rate}%"></i></div><small style="margin-top:6px">${rate}%</small>`;grid.appendChild(el)}}
+function openModal(h=null){editingId=h?.id||null;document.getElementById("modalTitle").textContent=h?"行動を編集":"新しい行動";document.getElementById("habitName").value=h?.name||"";document.getElementById("habitTarget").value=h?.target||"";const sel=document.getElementById("habitCategory");sel.innerHTML=CATEGORIES.map(c=>`<option value="${c.id}">${c.name}</option>`).join("");sel.value=h?.category||"health";document.getElementById("modal").classList.add("open");setTimeout(()=>document.getElementById("habitName").focus(),100)}
+function closeModal(){document.getElementById("modal").classList.remove("open")}
+function removeHabit(id){if(!confirm("この行動を削除しますか？過去の記録に残る達成状況は保持されます。"))return;habits=habits.filter(h=>h.id!==id);save("lifeos_habits",habits);render();toast("行動を削除しました")}
+document.getElementById("openAdd").onclick=()=>openModal();document.getElementById("cancelModal").onclick=closeModal;
+document.getElementById("saveHabit").onclick=()=>{const name=document.getElementById("habitName").value.trim();if(!name){toast("行動名を入力してください");return}const item={id:editingId||"h"+Date.now(),name,category:document.getElementById("habitCategory").value,target:document.getElementById("habitTarget").value.trim()};if(editingId)habits=habits.map(h=>h.id===editingId?item:h);else habits.push(item);save("lifeos_habits",habits);closeModal();render();toast("保存しました")};
+document.getElementById("saveReflection").onclick=()=>{record().reflection=document.getElementById("reflection").value.trim();save("lifeos_records",records);toast("振り返りを保存しました")};
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+render();
+</script>
+</body>
+</html>
